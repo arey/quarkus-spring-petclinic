@@ -21,8 +21,6 @@ import java.util.Collection;
 import java.util.Optional;
 
 import io.quarkus.test.TestTransaction;
-import io.quarkus.test.common.WithTestResource;
-import io.quarkus.test.h2.H2DatabaseTestResource;
 import io.quarkus.test.junit.QuarkusTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -65,7 +63,6 @@ import static org.hamcrest.Matchers.equalTo;
  * @author Dave Syer
  */
 @QuarkusTest
-@WithTestResource(H2DatabaseTestResource.class)
 class ClinicServiceTests {
 
 	@Autowired

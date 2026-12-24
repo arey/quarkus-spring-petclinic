@@ -5,7 +5,7 @@
   <properties>
 
     <!-- Generic properties -->
-    <maven.compiler.release>17</maven.compiler.release>
+    <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <skipITs>true</skipITs>
@@ -13,7 +13,7 @@
     <!-- Quarkus properties -->
     <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
     <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
-    <quarkus.platform.version>3.40.1.1</quarkus.platform.version>
+    <quarkus.platform.version>4.0.2</quarkus.platform.version>
 
     <!-- Web dependencies -->
     <webjars-bootstrap.version>5.3.9</webjars-bootstrap.version>
@@ -93,6 +93,18 @@
     </dependency>
     <dependency>
       <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-observation</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-micrometer-registry-prometheus</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-opentelemetry</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.quarkus</groupId>
       <artifactId>quarkus-container-image-docker</artifactId>
     </dependency>
     <dependency>
@@ -116,11 +128,6 @@
     <dependency>
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-jdbc-mysql</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-test-h2</artifactId>
-      <scope>test</scope>
     </dependency>
 
     <!-- Webjars -->
@@ -239,10 +246,10 @@
             <configuration>
               <rules>
                 <requireJavaVersion>
-                  <message>This build requires at least Java ${java.version},
+                  <message>This build requires at least Java ${maven.compiler.release},
                                         update your JVM, and
                                         run the build again</message>
-                  <version>${java.version}</version>
+                  <version>${maven.compiler.release}</version>
                 </requireJavaVersion>
               </rules>
             </configuration>

@@ -8,7 +8,7 @@ It uses almost all the **Spring extensions provided by Quarkus** : **Spring DI**
 
 ## Running the application in dev mode
 
-Make sure you have Java 17 or a later version of Java installed.
+Make sure you have Java 21 or a later version of Java installed.
 Then you can run your application in dev mode that enables live coding using:
 
 ```shell script
@@ -21,7 +21,7 @@ You can then access the Petclinic at <http://localhost:8080/>.
 
 <img width="1042" alt="petclinic-screenshot" src="docs/quarkus-spring-petclinic-screenshot.png">
 
-> **_NOTE:_**  Quarkus now ships with a Dev UI, which is available in dev mode only at <http://localhost:8080/q/dev/>.
+> **_NOTE:_**  Quarkus 4 ships with a Dev UI (including an Observability dashboard for live traces and metrics), which is available in dev mode only at <http://localhost:8080/q/dev/>.
 
 > NOTE: If you prefer to use Gradle, you can build the app using `./gradlew build` and look for the jar file in `build/libs`.
 
@@ -148,7 +148,7 @@ There is a `petclinic.css` in `src/main/resources/META-INF/resources/css`. It wa
 
 The following items should be installed in your system:
 
-- Java 17 or newer (full JDK, not a JRE)
+- Java 21 or newer (full JDK, not a JRE)
 - [Git command line tool](https://help.github.com/articles/set-up-git)
 - Your preferred IDE
   - Eclipse with the m2e plugin. Note: when m2e is available, there is an m2 icon in `Help -> About` dialog. If m2e is

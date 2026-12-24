@@ -14,8 +14,8 @@ group = 'org.springframework.samples'
 version = '3.35.2'
 
 java {
-  sourceCompatibility = JavaVersion.VERSION_17
-  targetCompatibility = JavaVersion.VERSION_17
+  sourceCompatibility = JavaVersion.VERSION_21
+  targetCompatibility = JavaVersion.VERSION_21
 }
 
 repositories {
@@ -39,13 +39,15 @@ dependencies {
   implementation 'io.quarkus:quarkus-rest-jackson'
   implementation 'io.quarkus:quarkus-rest-qute'
   implementation 'io.quarkus:quarkus-smallrye-health'
+  implementation 'io.quarkus:quarkus-observation'
+  implementation 'io.quarkus:quarkus-micrometer-registry-prometheus'
+  implementation 'io.quarkus:quarkus-opentelemetry'
   implementation 'io.quarkus:quarkus-container-image-docker'
   implementation 'io.quarkus:quarkus-web-dependency-locator'
   runtimeOnly "org.webjars.npm:bootstrap:${webjarsBootstrapVersion}"
   runtimeOnly "org.webjars.npm:font-awesome:${webjarsFontawesomeVersion}"
   testImplementation 'io.quarkus:quarkus-junit'
   testImplementation 'io.quarkus:quarkus-junit-mockito'
-  testImplementation 'io.quarkus:quarkus-test-h2'
   testImplementation 'io.rest-assured:rest-assured'
   implementation 'io.quarkus:quarkus-jdbc-h2'
   implementation 'io.quarkus:quarkus-jdbc-postgresql'
