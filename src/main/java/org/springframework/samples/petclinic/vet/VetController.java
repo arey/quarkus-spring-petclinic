@@ -15,6 +15,7 @@
  */
 package org.springframework.samples.petclinic.vet;
 
+import io.micrometer.observation.annotation.Observed;
 import io.quarkus.qute.TemplateInstance;
 import jakarta.transaction.Transactional;
 import org.springframework.cache.annotation.Cacheable;
@@ -45,6 +46,7 @@ class VetController {
 	@GetMapping
 	@Cacheable("vets")
 	@Transactional
+	@Observed(name = "petclinic.vet.list", contextualName = "list-vets")
 	public TemplateInstance showVetList(@RequestParam(defaultValue = "1") int page) {
 		Vets vets = new Vets();
 		Page<Vet> paginated = findPaginated(page);

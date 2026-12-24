@@ -17,6 +17,7 @@ package org.springframework.samples.petclinic.owner;
 
 import java.util.Optional;
 
+import io.micrometer.observation.annotation.Observed;
 import io.quarkus.qute.TemplateInstance;
 import jakarta.validation.Validator;
 import org.springframework.samples.petclinic.system.Result;
@@ -54,6 +55,7 @@ class VisitController {
 	}
 
 	@PostMapping("/new")
+	@Observed(name = "petclinic.visit.create", contextualName = "create-visit")
 	public TemplateInstance processNewVisitForm(@PathVariable("ownerId") int ownerId, @PathVariable("petId") int petId,
 			Visit visit) {
 		Owner owner = loadOwner(ownerId);

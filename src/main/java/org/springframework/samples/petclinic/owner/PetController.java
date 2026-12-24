@@ -18,6 +18,7 @@ package org.springframework.samples.petclinic.owner;
 import java.time.LocalDate;
 import java.util.Optional;
 
+import io.micrometer.observation.annotation.Observed;
 import io.quarkus.qute.TemplateInstance;
 import jakarta.validation.Validator;
 import jakarta.ws.rs.DefaultValue;
@@ -77,6 +78,7 @@ class PetController {
 	}
 
 	@PostMapping("/new")
+	@Observed(name = "petclinic.pet.create", contextualName = "create-pet")
 	public TemplateInstance processCreationForm(@PathVariable int ownerId, Pet pet,
 			@HeaderParam("Accept-Language") @DefaultValue("en") String language) {
 		Owner owner = findOwner(ownerId);
@@ -109,6 +111,7 @@ class PetController {
 	}
 
 	@PostMapping("/{petId}/edit")
+	@Observed(name = "petclinic.pet.update", contextualName = "update-pet")
 	public TemplateInstance processUpdateForm(@PathVariable int ownerId, @PathVariable int petId, Pet pet,
 			@HeaderParam("Accept-Language") String language) {
 

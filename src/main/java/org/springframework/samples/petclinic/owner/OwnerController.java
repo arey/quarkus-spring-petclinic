@@ -18,6 +18,7 @@ package org.springframework.samples.petclinic.owner;
 import java.util.List;
 import java.util.Optional;
 
+import io.micrometer.observation.annotation.Observed;
 import io.quarkus.qute.TemplateInstance;
 import jakarta.validation.Validator;
 import jakarta.ws.rs.*;
@@ -62,6 +63,7 @@ class OwnerController {
 	}
 
 	@PostMapping("/new")
+	@Observed(name = "petclinic.owner.create", contextualName = "create-owner")
 	public TemplateInstance processCreationForm(Owner owner) {
 		Result result = Result.from(validator.validate(owner));
 		if (result.hasErrors()) {
@@ -78,6 +80,7 @@ class OwnerController {
 	}
 
 	@GetMapping("/")
+	@Observed(name = "petclinic.owner.find", contextualName = "find-owners")
 	public TemplateInstance processFindForm(@RequestParam(defaultValue = "1") int page, @RequestParam String lastName,
 			@HeaderParam("Accept-Language") String language) {
 		// allow parameterless GET request for /owners to return all records
@@ -116,6 +119,7 @@ class OwnerController {
 	}
 
 	@PostMapping("/{ownerId}/edit")
+	@Observed(name = "petclinic.owner.update", contextualName = "update-owner")
 	public TemplateInstance processUpdateOwnerForm(Owner owner, @PathVariable("ownerId") Integer ownerId) {
 		Result result = Result.from(validator.validate(owner));
 		if (result.hasErrors()) {
@@ -133,6 +137,7 @@ class OwnerController {
 	 * @return a ModelMap with the model attributes for the view
 	 */
 	@GetMapping("/{ownerId}")
+	@Observed(name = "petclinic.owner.show", contextualName = "show-owner")
 	public TemplateInstance showOwner(@PathVariable("ownerId") int ownerId) {
 		Optional<Owner> optionalOwner = this.owners.findById(ownerId);
 		Owner owner = optionalOwner.orElseThrow(() -> new IllegalArgumentException(
